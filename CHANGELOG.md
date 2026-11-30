@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.7.1](https://github.com/nodejs/import-in-the-middle/compare/import-in-the-middle-v3.7.0...import-in-the-middle-v3.7.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* **test:** load correct native module on Alpine ([#324](https://github.com/nodejs/import-in-the-middle/issues/324)) ([7fbec10](https://github.com/nodejs/import-in-the-middle/commit/7fbec1065afe8212b08b4a8663a767bf5f59d126))
+
 ## [3.7.0](https://github.com/nodejs/import-in-the-middle/compare/import-in-the-middle-v3.6.0...import-in-the-middle-v3.7.0) (2026-11-24)
 
 
