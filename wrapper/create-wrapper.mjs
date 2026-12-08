@@ -4,8 +4,7 @@
 //
 // Generates an ESM facade using the caller's source and resolve/load adapters,
 // plus a manifest of the facade's imports. It installs no loader hooks and
-// shares no module analysis with them. Only builtin export names are cached
-// across calls.
+// shares the builtin export cache with loaders in the same thread.
 
 import Module from 'module'
 import { types } from 'util'

@@ -75,9 +75,6 @@ The generator discovers names through circular `export *` chains, but does not
 apply the loader's cycle-specific module rewrites. Do not assume it preserves
 the loader's circular initialization behavior.
 
-On first use, builtin facades select named exports from the builtin's enumerable
-own properties. The default export provides the builtin object.
-
 Builtin and CommonJS export names depend on the Node.js runtime running the
 generator. If the target runtime lacks a generated export name, the facade
 still exports it with the value `undefined`.
