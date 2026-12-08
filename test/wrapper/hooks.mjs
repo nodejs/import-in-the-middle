@@ -192,6 +192,7 @@ try {
   assert.equal(builtinFacade.once(), 'hooked once')
   assert.equal(builtinFacade.default, events.default)
   assert.equal(builtinFacade.EventEmitter, events.EventEmitter)
+  assert.deepEqual(Object.keys(builtinFacade), Object.keys(events))
   assert.notEqual(events.once, builtinFacade.once)
   builtinHook.unhook()
 } finally {

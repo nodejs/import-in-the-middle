@@ -2,10 +2,10 @@
 // be removed in any release, including patch releases, without a
 // deprecation period.
 //
-// Generates the same ESM facade IITM's loaders generate, for a module the
-// caller selected, using the caller's source and resolve/load adapters, plus a
-// manifest of the facade's imports. It installs no loader hooks and shares no
-// module analysis with them; only builtin export names are cached process-wide.
+// Generates an ESM facade using the caller's source and resolve/load adapters,
+// plus a manifest of the facade's imports. It installs no loader hooks and
+// shares no module analysis with them. Only builtin export names are cached
+// across calls.
 
 import Module from 'module'
 import { types } from 'util'

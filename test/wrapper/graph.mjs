@@ -165,17 +165,18 @@ async function wrap (source, graph, extra = {}) {
 // them to a shim; one resolved to a `node:` URL is analysed without load.
 {
   const graph = virtualGraph({
-    'c.cjs': "module.exports = require('events')\n",
-    'c2.cjs': "module.exports = require('node:util')\n",
+    'c.cjs': "module.exports = require('util')\n",
+    'c2.cjs': "module.exports = require('node:events')\n",
     'shim.cjs': 'exports.shimOnly = 1\n'
   }, {
-    events: { url: `${dir}shim.cjs`, format: 'commonjs' },
-    'node:util': { url: 'node:util', format: 'builtin' }
+    util: { url: `${dir}shim.cjs`, format: 'commonjs' },
+    'node:events': { url: 'node:events', format: 'builtin' }
   })
   const { exports } = await wrap("export * from './c.cjs'\nexport * from './c2.cjs'\n", graph)
+  assert.ok(!exports.includes('inspect'))
+  assert.ok(!exports.includes('prototype'))
   assert.ok(exports.includes('shimOnly'))
-  assert.ok(!exports.includes('EventEmitter'))
-  assert.ok(exports.includes('inspect'))
+  assert.ok(exports.includes('EventEmitter'))
   assert.deepEqual(graph.calls.load.map(([url]) => url.slice(dir.length)), ['c.cjs', 'shim.cjs', 'c2.cjs'])
 }
 
@@ -246,7 +247,8 @@ for (const source of ['', 'const exports = {}; exports.shared = 1\n']) {
 {
   const graph = virtualGraph({}, { 'node:events': { url: 'node:events', format: 'builtin' } })
   const { exports } = await wrap("export * from 'node:events'\n", graph)
-  assert.ok(exports.includes('EventEmitter'))
+  const expected = Object.keys(await import('node:events')).filter((name) => name !== 'default')
+  assert.deepEqual(exports.sort(), expected)
   assert.equal(graph.calls.load.length, 0)
 }
 // A builtin resolved to a `node:` URL without a format is still not loaded.
