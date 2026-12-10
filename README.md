@@ -17,10 +17,6 @@ You can modify anything exported from any given ESM or CJS module that's
 imported in ESM files, regardless of whether they're imported statically or
 dynamically.
 
-Builtin named exports come from enumerable own properties at first analysis.
-The default export provides the builtin object, including its non-enumerable
-properties.
-
 ```js
 import { Hook } from 'import-in-the-middle'
 import { foo } from 'package-i-want-to-modify'
@@ -34,6 +30,12 @@ Hook(['package-i-want-to-modify'], (exported, name, baseDir) => {
 
 console.log(foo) // 1 more than whatever that module exported
 ```
+
+For Node.js built-in modules, import-in-the-middle uses the enumerable own
+properties of the value returned by `require()` as named exports. The default
+export gives you that full value. For example, in a `Hook` callback for
+`node:events`, use `exported.once` for the named export and
+`exported.default.prototype` for the `EventEmitter` prototype.
 
 Hook callbacks receive an optional fourth argument, `format`, with the wrapped
 module's loader format. CommonJS modules report `commonjs`, including type-stripped
