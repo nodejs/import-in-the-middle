@@ -41,7 +41,8 @@ strictEqual(typeof events.EventEmitter, 'function', 'EventEmitter named export s
 strictEqual(typeof events.once, 'function', 'once named export should be present')
 strictEqual(typeof events.on, 'function', 'on named export should be present')
 strictEqual(Object.hasOwn(events, 'fake'), false)
-ok('kMaxEventTargetListeners' in events, 'non-enumerable own property should be present')
+strictEqual(Object.hasOwn(events, 'prototype'), false)
+ok(Object.hasOwn(events.default, 'prototype'))
 
 const fs = await import('node:fs')
 strictEqual(fsHookCount, 1, 'fs hook should fire exactly once')

@@ -125,6 +125,7 @@ strictEqual(Reflect.get(collision, '__proto__'), 'wrapped-proto', 'prototype-sha
 strictEqual(collision.a_b, 'wrapped-underscored', 'identifier export should keep an independent wrapper binding')
 
 const starBuiltin = await import('../fixtures/star-builtin.mjs')
+strictEqual(starBuiltin.prototype, 42)
 strictEqual('module.exports' in starBuiltin, false, 'export star should exclude the builtin default alias')
 strictEqual('module.exports' in starBuiltinExports, false, 'hook proxy should exclude the builtin default alias')
 

@@ -31,6 +31,12 @@ Hook(['package-i-want-to-modify'], (exported, name, baseDir) => {
 console.log(foo) // 1 more than whatever that module exported
 ```
 
+For Node.js built-in modules, import-in-the-middle uses the enumerable own
+properties of the value returned by `require()` as named exports. The default
+export gives you that full value. For example, in a `Hook` callback for
+`node:events`, use `exported.once` for the named export and
+`exported.default.prototype` for the `EventEmitter` prototype.
+
 Hook callbacks receive an optional fourth argument, `format`, with the wrapped
 module's loader format. CommonJS modules report `commonjs`, including type-stripped
 CommonJS. Other formats retain the loader's value. This argument is also available

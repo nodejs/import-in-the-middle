@@ -4,3 +4,4 @@
 
 // eslint-disable-next-line n/no-deprecated-api
 export * from 'node:events'
+export * from './star-builtin-local.mjs'
