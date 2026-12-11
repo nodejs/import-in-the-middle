@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.7.2](https://github.com/nodejs/import-in-the-middle/compare/import-in-the-middle-v3.7.1...import-in-the-middle-v3.7.2) (2026-12-11)
+
+
+### Bug Fixes
+
+* **wrapper:** match native builtin exports ([#326](https://github.com/nodejs/import-in-the-middle/issues/326)) ([2f2f23b](https://github.com/nodejs/import-in-the-middle/commit/2f2f23b46237f5f8c9deb2c1f6e999634dd2e36a))
+
 ## [3.7.1](https://github.com/nodejs/import-in-the-middle/compare/import-in-the-middle-v3.7.0...import-in-the-middle-v3.7.1) (2026-11-30)
 
 
