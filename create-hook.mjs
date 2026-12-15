@@ -342,7 +342,10 @@ export function createHook (meta) {
     // "main" module (e.g. require.main === module). Wrapping changes how they
     // are evaluated, and can make them exit without doing anything.
     if (parentURL === '') {
-      if (!EXTENSION_RE.test(result.url) && !hasIitm(result.url)) {
+      // Only a file can be an extensionless CLI. A worker's entry module also
+      // resolves with no parent and can be a data: URL, which the CommonJS
+      // loader cannot read.
+      if (result.url.startsWith('file:') && !EXTENSION_RE.test(result.url) && !hasIitm(result.url)) {
         // Extensionless CLIs can be ESM; preserve the format resolved by Node or an upstream loader.
         return { url: result.url, format: result.format ?? 'commonjs' }
       }
