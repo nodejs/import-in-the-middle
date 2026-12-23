@@ -462,14 +462,19 @@ export function createHook (meta) {
   // Synchronous counterpart to `resolve`, for `module.registerHooks`. The
   // synchronous `nextResolve` returns its result directly. We stash it so the
   // synchronous `load` hook can resolve star re-exports later, mirroring how
-  // `resolve` caches `parentResolve`.
+  // `resolve` caches `parentResolve`. Only an ESM resolver is stashed: for a
+  // require() the next step is the CommonJS resolver, which cannot resolve the
+  // `file:` URLs the load hook passes for star re-exports, and a require() can
+  // run between a module's resolve and its load.
   /**
    * @param {string} specifier
    * @param {ResolveContext} context
    * @param {(specifier: string, context?: Partial<ResolveContext>) => ResolveResult} nextResolve
    */
   function resolveSync (specifier, context, nextResolve) {
-    cachedResolve = nextResolve
+    if (!context.conditions?.includes('require')) {
+      cachedResolve = nextResolve
+    }
     const { parentURL = '' } = context
 
     if (specifier === iitmURL) {
